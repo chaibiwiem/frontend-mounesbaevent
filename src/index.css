@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Texte courant (paragraphes, liens, boutons, formulaires, menus) : Poppins.
+     Titres (h1-h6) : Playfair Display (Google Fonts, chargee dans index.html,
+     police de secours Georgia). Texte courant : Poppins. */
+  body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    background-color: #ffffff;
+  }
+
+  /* Contrairement a <a>, un <button> garde le curseur fleche par defaut du
+     navigateur - le site en utilise tres largement pour des elements
+     purement cliquables (onglets, pastilles de categorie, menus...), d'ou
+     cette regle globale plutot qu'une classe a repeter partout. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  /* !important : impose #222222 et Poppins sur TOUT <p>, y compris ceux qui
+     portent deja une classe utilitaire Tailwind (text-gray-500, text-rose-600,
+     font-serif...), qui gagneraient sinon sur cette regle de @layer base.
+     Exception : un <p role="heading"> (titre de l'accueil sur ordinateur, un
+     seul <h1> par page) garde la police des titres. */
+  p {
+    color: #222222 !important;
+  }
+  p:not([role='heading']) {
+    font-family: 'Poppins', sans-serif !important;
+  }
+  p[role='heading'] {
+    font-family: 'Playfair Display', Georgia, serif !important;
+  }
+}
+
+/* Fiche prestataire sur mobile/tablette : la barre "Demander un devis" est
+   fixee en bas de l'ecran - le bouton WhatsApp flottant passe au-dessus. */
+@media (max-width: 1023.98px) {
+  body.has-sticky-cta .whatsapp-fab {
+    bottom: calc(6.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Champ invalide (utils/formValidation.js) : bordure rouge, quel que soit le
+   style du champ (encadre ou souligne). */
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: #dc2626 !important;
+  --tw-ring-color: #dc2626 !important;
+}
+
+/* Barre de defilement de la liste d'onglets des tableaux de bord
+   (DashboardLayout, AdminLayout) : visible sur ordinateur, fine et grise. */
+@media (min-width: 1024px) {
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: #9ca3af;
+    border-radius: 9999px;
+  }
+  .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #6b7280;
+  }
+}
